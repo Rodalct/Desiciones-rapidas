@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SorteoYa - Herramientas de Decisión Rápida</title>
+    
+    <!-- Scripts y Estilos -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "background": "#f8f9fa",
+                "primary": "#630ed4",
+                "primary-container": "#7c3aed",
+                "on-primary": "#ffffff",
+                "secondary": "#006e2f",
+                "secondary-container": "#6bff8f",
+                "tertiary": "#735c00",
+                "tertiary-container": "#cea700",
+                "tertiary-fixed": "#ffe083",
+                "on-tertiary-fixed": "#231b00",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6",
+                "surface-container": "#edeeef",
+                "on-surface": "#191c1d",
+                "on-surface-variant": "#4a4455",
+                "outline-variant": "#ccc3d8"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans", "sans-serif"],
+                "body": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+
+    <style>
+        body { background-color: #f8f9fa; color: #191c1d; overflow-x: hidden; font-family: 'Inter', sans-serif; }
+        .luck-wheel { transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1); }
+        .coin { transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d; }
+        @keyframes flip-animation { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(1800deg); } }
+        .flipping { animation: flip-animation 2s ease-out forwards; }
+        .bento-card { transition: all 0.2s ease-in-out; }
+        .bento-card:hover { transform: translateY(-4px); }
+    </style>
+</head>
+
+<body class="text-base">
+
+    <!-- Navegación Superior -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-2xl text-primary tracking-tighter">SorteoYa</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">Panel</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">Torneos</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">Sorteos</a>
+                <a class="text-primary font-bold border-b-2 border-primary" href="#">Quick Pick</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold">
+                    JD
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <!-- Encabezado -->
+        <header class="mb-12">
+            <h1 class="text-5xl font-extrabold font-headline mb-4">Herramientas de Decisión</h1>
+            <p class="text-on-surface-variant text-xl max-w-2xl">Deja de pensarlo tanto. Usa nuestras herramientas de alta energía para tomar decisiones al instante. Rápido, divertido y totalmente justo.</p>
+        </header>
+
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            
+            <!-- Luck Wheel - Rueda de la Suerte -->
+            <div class="md:col-span-8 bento-card bg-white rounded-3xl shadow-sm overflow-hidden border-t-4 border-tertiary-container flex flex-col md:flex-row">
+                <div class="p-8 md:w-1/2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full text-xs font-bold uppercase">Decisión</span>
+                            <span class="material-symbols-outlined text-tertiary">casino</span>
+                        </div>
+                        <h2 class="text-3xl font-bold font-headline mb-4">Rueda de la Suerte</h2>
+                        <p class="text-on-surface-variant mb-6">Añade opciones y deja que la rueda decida por ti. Ideal para comidas o tareas de equipo.</p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center gap-2 bg-surface-container p-2 rounded-xl border border-outline-variant">
+                                <input class="bg-transparent border-none focus:ring-0 w-full text-sm" placeholder="Añadir opción..." type="text"/>
+                                <button class="bg-primary text-white w-8 h-8 rounded-lg flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-sm">add</span>
+                                </button>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 px-3 py-1 rounded-full text-xs font-medium">Pizza</span>
+                                <span class="bg-gray-100 px-3 py-1 rounded-full text-xs font-medium">Sushi</span>
+                                <span class="bg-gray-100 px-3 py-1 rounded-full text-xs font-medium">Tacos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="w-full bg-tertiary-container hover:bg-tertiary text-white py-4 rounded-2xl font-bold text-lg transition-all active:scale-95 shadow-md" id="spinBtn">
+                        GIRAR RUEDA
+                    </button>
+                </div>
+                <div class="md:w-1/2 bg-yellow-50 flex items-center justify-center p-12 relative overflow-hidden">
+                    <div class="absolute top-1/2 right-4 -translate-y-1/2 z-10">
+                        <span class="material-symbols-outlined text-4xl text-tertiary transform rotate-90" style="font-variation-settings: 'FILL' 1;">arrow_drop_up</span>
+                    </div>
+                    <div class="luck-wheel w-64 h-64 rounded-full border-8 border-white shadow-2xl relative overflow-hidden bg-white" id="wheelContainer">
+                        <div class="absolute inset-0" style="background: conic-gradient(#7c3aed 0deg 90deg, #6bff8f 90deg 180deg, #ffe083 180deg 270deg, #ba1a1a 270deg 360deg);"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-4 h-4 bg-white rounded-full shadow-inner z-20"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coin Flip - Cara o Cruz -->
+            <div class="md:col-span-4 bento-card bg-white rounded-3xl shadow-sm overflow-hidden border-t-4 border-secondary flex flex-col p-8 text-center">
+                <div class="flex items-center justify-center gap-2 mb-6">
+                    <span class="bg-secondary-container text-secondary px-3 py-1 rounded-full text-xs font-bold uppercase">Lanzamiento</span>
+                </div>
+                <h2 class="text-2xl font-bold mb-8">¿Cara o Cruz?</h2>
+                <div class="flex-grow flex items-center justify-center mb-10">
+                    <div class="coin w-32 h-32 rounded-full bg-tertiary-fixed shadow-lg flex items-center justify-center border-4 border-white relative" id="coin">
+                        <span class="text-4xl font-bold text-on-tertiary-fixed" id="coinText">C</span>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="text-secondary font-bold invisible" id="resultText">¡ES CARA!</div>
+                    <button class="w-full bg-secondary-container hover:bg-secondary hover:text-white text-secondary py-4 rounded-2xl font-bold text-lg transition-all active:scale-95" id="flipBtn">
+                        LANZAR MONEDA
+                    </button>
+                </div>
+            </div>
+
+            <!-- Random Number Generator -->
+            <div class="md:col-span-6 bento-card bg-white rounded-3xl shadow-sm overflow-hidden border-t-4 border-primary p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="bg-primary-container text-white px-3 py-1 rounded-full text-xs font-bold uppercase">Generador</span>
+                    <span class="material-symbols-outlined text-primary">pin</span>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div>
+                        <label class="block text-xs text-on-surface-variant font-bold uppercase mb-2">Mínimo</label>
+                        <input class="w-full bg-surface-container border-none rounded-xl focus:ring-primary" type="number" value="1" id="minNum"/>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-on-surface-variant font-bold uppercase mb-2">Máximo</label>
+                        <input class="w-full bg-surface-container border-none rounded-xl focus:ring-primary" type="number" value="100" id="maxNum"/>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="w-1/2 h-24 bg-gray-100 rounded-2xl flex items-center justify-center text-5xl font-black text-primary" id="randomNumber">
+                        ?
+                    </div>
+                    <button class="w-1/2 bg-primary text-white py-8 rounded-2xl font-bold text-lg transition-all active:scale-95 shadow-lg h-24" id="generateBtn">
+                        GENERAR
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dice Roll - Dados -->
+            <div class="md:col-span-6 bento-card bg-white rounded-3xl shadow-sm overflow-hidden border-t-4 border-error p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="bg-error-container text-error px-3 py-1 rounded-full text-xs font-bold uppercase">Dados</span>
+                </div>
+                <div class="flex items-center justify-center gap-12 py-4">
+                    <div class="w-20 h-20 bg-white border-2 border-error rounded-2xl flex items-center justify-center shadow-lg transform rotate-3 transition-transform" id="die1">
+                        <span class="material-symbols-outlined text-5xl text-error" style="font-variation-settings: 'FILL' 1;">filter_1</span>
+                    </div>
+                    <div class="w-20 h-20 bg-white border-2 border-error rounded-2xl flex items-center justify-center shadow-lg transform -rotate-6 transition-transform" id="die2">
+                        <span class="material-symbols-outlined text-5xl text-error" style="font-variation-settings: 'FILL' 1;">filter_6</span>
+                    </div>
+                </div>
+                <button class="w-full bg-error-container hover:bg-error hover:text-white text-error py-4 rounded-2xl font-bold text-lg mt-8 transition-all active:scale-95" id="rollBtn">
+                    LANZAR DADOS
+                </button>
+            </div>
+        </div>
+
+        <!-- Estadísticas Rápidas -->
+        <section class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl flex items-center gap-4 border border-gray-100">
+                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary">history</span>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm">Último Resultado</h4>
+                    <p class="text-on-surface-variant text-sm">Cruz</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl flex items-center gap-4 border border-gray-100">
+                <div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-secondary">trending_up</span>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm">Actividad</h4>
+                    <p class="text-on-surface-variant text-sm">12 decisiones hoy</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl flex items-center gap-4 border border-gray-100">
+                <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-tertiary">star</span>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm">Más usado</h4>
+                    <p class="text-on-surface-variant text-sm">Rueda de la Suerte</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Navegación Móvil -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-white border-t border-gray-200">
+        <div class="flex flex-col items-center text-gray-400">
+            <span class="material-symbols-outlined">home</span>
+            <span class="text-[10px]">Inicio</span>
+        </div>
+        <div class="flex flex-col items-center text-gray-400">
+            <span class="material-symbols-outlined">casino</span>
+            <span class="text-[10px]">Sorteos</span>
+        </div>
+        <div class="flex flex-col items-center bg-primary-container text-white rounded-2xl px-6 py-2">
+            <span class="material-symbols-outlined">bolt</span>
+            <span class="text-[10px] font-bold">Quick</span>
+        </div>
+        <div class="flex flex-col items-center text-gray-400">
+            <span class="material-symbols-outlined">person</span>
+            <span class="text-[10px]">Perfil</span>
+        </div>
+    </nav>
+
+    <script>
+        // Lógica de la Rueda
+        const spinBtn = document.getElementById('spinBtn');
+        const wheel = document.getElementById('wheelContainer');
+        let currentRotation = 0;
+
+        spinBtn.addEventListener('click', () => {
+            const extraDegrees = Math.floor(Math.random() * 360) + 1440; 
+            currentRotation += extraDegrees;
+            wheel.style.transform = `rotate(${currentRotation}deg)`;
+        });
+
+        // Lógica de la Moneda
+        const flipBtn = document.getElementById('flipBtn');
+        const coin = document.getElementById('coin');
+        const coinText = document.getElementById('coinText');
+        const resultText = document.getElementById('resultText');
+
+        flipBtn.addEventListener('click', () => {
+            coin.classList.remove('flipping');
+            void coin.offsetWidth; // Trigger reflow
+            coin.classList.add('flipping');
+            resultText.classList.add('invisible');
+            
+            setTimeout(() => {
+                const isHeads = Math.random() > 0.5;
+                coinText.textContent = isHeads ? 'C' : 'X';
+                resultText.textContent = `¡ES ${isHeads ? 'CARA' : 'CRUZ'}!`;
+                resultText.classList.remove('invisible');
+            }, 2000);
+        });
+
+        // Lógica del Generador de Números
+        const generateBtn = document.getElementById('generateBtn');
+        const randomNumberDisplay = document.getElementById('randomNumber');
+        const minInput = document.getElementById('minNum');
+        const maxInput = document.getElementById('maxNum');
+        
+        generateBtn.addEventListener('click', () => {
+            let count = 0;
+            const min = parseInt(minInput.value);
+            const max = parseInt(maxInput.value);
+            
+            const interval = setInterval(() => {
+                randomNumberDisplay.textContent = Math.floor(Math.random() * (max - min + 1)) + min;
+                count++;
+                if (count > 15) {
+                    clearInterval(interval);
+                    randomNumberDisplay.textContent = Math.floor(Math.random() * (max - min + 1)) + min;
+                }
+            }, 40);
+        });
+
+        // Lógica de los Dados
+        const rollBtn = document.getElementById('rollBtn');
+        const die1 = document.getElementById('die1');
+        const die2 = document.getElementById('die2');
+        const dieIcons = ['filter_1', 'filter_2', 'filter_3', 'filter_4', 'filter_5', 'filter_6'];
+
+        rollBtn.addEventListener('click', () => {
+            die1.style.transform = 'scale(1.2) rotate(15deg)';
+            die2.style.transform = 'scale(1.2) rotate(-15deg)';
+            
+            setTimeout(() => {
+                const r1 = Math.floor(Math.random() * 6);
+                const r2 = Math.floor(Math.random() * 6);
+                
+                die1.querySelector('span').textContent = dieIcons[r1];
+                die2.querySelector('span').textContent = dieIcons[r2];
+                
+                die1.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+                die2.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+            }, 200);
+        });
+    </script>
+</body>
+</html>
